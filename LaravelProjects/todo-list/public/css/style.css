@@ -1,0 +1,503 @@
+
+/* ==============================
+   GENERAL PAGE DESIGN
+============================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 35px 20px;
+}
+
+.dashboard-container {
+    max-width: 1350px;
+    margin: auto;
+}
+
+/* ==============================
+   PAGE HEADER
+============================== */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    gap: 20px;
+}
+
+.page-header h1 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #172554;
+}
+
+.page-header p {
+    color: #64748b;
+    margin-top: 7px;
+}
+
+.add-btn {
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    padding: 13px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   SUCCESS MESSAGE
+============================== */
+
+.success-message {
+    background: #dcfce7;
+    color: #166534;
+    padding: 14px 18px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+/* ==============================
+   SECTION HEADINGS
+============================== */
+
+.section-title {
+    font-size: 21px;
+    margin-bottom: 18px;
+    color: #1e293b;
+}
+
+/* ==============================
+   DASHBOARD CARDS
+============================== */
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    padding: 25px;
+    border-radius: 12px;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-card span {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.stat-card h3 {
+    font-size: 34px;
+    margin-top: 12px;
+}
+
+.total-card {
+    background: linear-gradient(135deg, #2563eb, #60a5fa);
+}
+
+.pending-card {
+    background: linear-gradient(135deg, #d97706, #fbbf24);
+}
+
+.progress-card {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+}
+
+.completed-card {
+    background: linear-gradient(135deg, #059669, #34d399);
+}
+
+/* ==============================
+   COMPLETION PROGRESS
+============================== */
+
+.completion-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 35px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.progress-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.progress-heading h3 {
+    font-size: 17px;
+}
+
+.progress-heading strong {
+    color: #059669;
+}
+
+.progress-bar {
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #059669, #34d399);
+    border-radius: 20px;
+    transition: width 0.4s;
+}
+
+/* ==============================
+   TASKS SECTION
+============================== */
+
+.tasks-section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+}
+
+.tasks-heading {
+    margin-bottom: 20px;
+}
+
+.tasks-heading h2 {
+    font-size: 22px;
+}
+
+/* ==============================
+   SEARCH AND FILTER
+============================== */
+
+.filter-form {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.filter-form .form-group {
+    flex: 1;
+    min-width: 160px;
+}
+
+.filter-form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.filter-form input,
+.filter-form select {
+    width: 100%;
+    height: 43px;
+    padding: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.filter-form input:focus,
+.filter-form select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+}
+
+.filter-btn,
+.reset-btn {
+    height: 43px;
+    padding: 0 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.filter-btn {
+    background: #2563eb;
+    color: white;
+}
+
+.filter-btn:hover {
+    background: #1d4ed8;
+}
+
+.reset-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.reset-btn:hover {
+    background: #cbd5e1;
+}
+
+/* ==============================
+   TASK TABLE
+============================== */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+thead {
+    background: #f1f5f9;
+}
+
+th {
+    padding: 16px;
+    text-align: left;
+    font-size: 14px;
+    color: #334155;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #f8fafc;
+}
+
+.task-title {
+    font-weight: 600;
+}
+
+/* ==============================
+   PRIORITY BADGES
+============================== */
+
+.priority-badge,
+.status-badge {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.priority-badge.low {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.priority-badge.medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.priority-badge.high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* ==============================
+   STATUS BADGES
+============================== */
+
+.status-badge.pending {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.status-badge.in-progress {
+    background: #ede9fe;
+    color: #6d28d9;
+}
+
+.status-badge.completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* ==============================
+   ACTION BUTTONS
+============================== */
+
+.action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.edit-btn,
+.delete-btn {
+    border: none;
+    padding: 8px 13px;
+    border-radius: 6px;
+    color: white;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+.edit-btn {
+    background: #2563eb;
+}
+
+.edit-btn:hover {
+    background: #1d4ed8;
+}
+
+.delete-btn {
+    background: #dc2626;
+}
+
+.delete-btn:hover {
+    background: #b91c1c;
+}
+
+.empty-message {
+    text-align: center;
+    padding: 35px;
+    color: #64748b;
+}
+
+/* Theme Toggle button*/
+.theme-toggle {
+padding: 10px 16px;
+border: none;
+border-radius: 8px;
+background-color: #222;
+color: #fff;
+cursor: pointer;
+font-size: 14px;
+font-weight: 600;
+}
+
+.theme-toggle:hover {
+    opacity: 0.70;
+}
+body.dark-mode .theme-toggle {
+    background-color: #f1f1f1;
+    color: #222;
+}
+
+body.dark-mode {
+    background: #121212 !important;
+    color:  white !important;
+}
+
+body.dark-mode * {
+    border-color: #444 !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode label,
+body.dark-mode td,
+body.dark-mode th {
+    color: rgb(153, 10, 10) !important;
+}
+
+body.dark-mode .stat-card,
+body.dark-mode .card,
+body.dark-mode .task-card,
+body.dark-mode .container,
+body.dark-mode .dashboard,
+body.dark-mode table,
+body.dark-mode section {
+    background: #1e1e1e !important;
+    color: white !important;
+}
+
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 900px) {
+    .dashboard-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .filter-form {
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 550px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-form {
+        flex-direction: column;
+    }
+
+    .filter-form .form-group {
+        width: 100%;
+    }
+
+    .filter-btn,
+    .reset-btn {
+        width: 100%;
+    }
+
+    .tasks-section {
+        padding: 15px;
+    }
+}
