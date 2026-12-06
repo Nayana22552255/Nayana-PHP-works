@@ -10,11 +10,28 @@ class AuthController extends Controller
         $this->userModel = new User();
     }
 
+    // Redirect users according to their role
+    private function redirectByRole($role)
+    {
+        if ($role === 'admin') {
+            $this->redirect('/dashboard');
+        } elseif ($role === 'teacher') {
+            $this->redirect('/teacher/dashboard');
+        } elseif ($role === 'student') {
+            $this->redirect('/student/dashboard');
+        } else {
+            Auth::logout();
+            $this->redirect('/login');
+        }
+    }
+
     // Display login page
     public function login()
     {
         if (Auth::check()) {
-            $this->redirect('/dashboard');
+            $user = Auth::user();
+            $this->redirectByRole($user['role']);
+            return;
         }
 
         $this->view('auth/login', [
@@ -28,6 +45,7 @@ class AuthController extends Controller
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             $this->redirect('/login');
+            return;
         }
 
         if (!Auth::verifyCsrf($_POST['csrf_token'] ?? null)) {
@@ -66,14 +84,15 @@ class AuthController extends Controller
 
         Auth::login($user);
 
-        $this->redirect('/dashboard');
+        // Redirect according to user role
+        $this->redirectByRole($user['role']);
+        return;
     }
 
     // Logout
     public function logout()
     {
         Auth::logout();
-
         $this->redirect('/login');
     }
 }

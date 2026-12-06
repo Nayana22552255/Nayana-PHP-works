@@ -671,6 +671,11 @@ NOT NULL;*/
 
 -- SHOW COLUMNS FROM users LIKE 'role';
 
+ -- DESCRIBE doctors;
+-- DESCRIBE users;
+-- DESCRIBE appointments;
+
+
 
 
 

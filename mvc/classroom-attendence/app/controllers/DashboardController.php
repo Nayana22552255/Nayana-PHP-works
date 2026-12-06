@@ -15,11 +15,25 @@ class DashboardController extends Controller
         // Check whether the user is logged in
         if (!Auth::check()) {
             $this->redirect('/login');
+            return;
+        }
+
+        // Only administrators can access this dashboard
+        $user = Auth::user();
+
+        if ($user['role'] !== 'admin') {
+            if ($user['role'] === 'teacher') {
+                $this->redirect('/teacher/dashboard');
+            } else {
+                $this->redirect('/login');
+            }
+
+            return;
         }
 
         // Get dashboard information
         $this->view('dashboard/index', [
-            'user' => Auth::user(),
+            'user' => $user,
             'totalStudents' => $this->dashboardModel->getTotalStudents(),
             'totalTeachers' => $this->dashboardModel->getTotalTeachers(),
             'todayPresent' => $this->dashboardModel->getTodayPresent(),
